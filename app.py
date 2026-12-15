@@ -1,11 +1,13 @@
 import streamlit as st
 import pandas as pd
 import sqlite3
+from pathlib import Path
 
 st.set_page_config(page_title="Underperforming Products", layout="wide")
 st.title("Underperforming Products by Region")
 
-conn = sqlite3.connect('superstore.db')
+DB_PATH = Path(__file__).parent / 'data' / 'superstore.db'
+conn = sqlite3.connect(DB_PATH)
 df = pd.read_sql("SELECT * FROM orders", conn)
 
 regions = sorted(df['Region'].unique())
