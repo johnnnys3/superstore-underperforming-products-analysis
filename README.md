@@ -1,10 +1,10 @@
-# Underperforming Products by Region
+# Superstore: Underperforming Products by Region
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4479A1?logo=postgresql&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
-![License](https://img.shields.io/badge/license-unspecified-lightgrey)
+![CI](https://github.com/johnnnys3/superstore-underperforming-products-analysis/actions/workflows/ci.yml/badge.svg)
 
 A data analysis project answering a real business question: which products are underperforming, and in which regions? Built with pandas for cleaning, SQL for analysis, and Streamlit for an interactive dashboard, using the [Global Superstore](https://raw.githubusercontent.com/plotly/datasets/master/global_super_store_orders.tsv) dataset.
 
@@ -27,36 +27,40 @@ A data analysis project answering a real business question: which products are u
 ## Installation
 
 ```bash
-git clone https://github.com/johnnnys3/underperforming-products.git
-cd underperforming-products
+git clone https://github.com/johnnnys3/superstore-underperforming-products-analysis.git
+cd superstore-underperforming-products-analysis
 python3 -m venv .venv
 source .venv/bin/activate
-pip install pandas matplotlib jupyter notebook streamlit
+pip install -r requirements.txt
 ```
 
 ## Usage
 
 ```bash
-jupyter notebook starter.ipynb   # Cleaning, SQL analysis, chart
-streamlit run app.py             # Interactive dashboard
+jupyter notebook underperforming_products_analysis.ipynb   # Cleaning, SQL analysis, chart
+streamlit run app.py                                       # Interactive dashboard
+python -m pytest tests                                     # Data sanity checks
 ```
 
 ## Project Structure
 
 ```text
-underperforming-products/
-├── starter.ipynb          # Cleaning, SQL analysis, chart
-├── app.py                 # Streamlit dashboard
-├── global_superstore.tsv  # Raw dataset
-├── superstore.db          # Cleaned data loaded into SQLite
-├── top_underperformers.png
-└── README.md
+superstore-underperforming-products-analysis/
+├── underperforming_products_analysis.ipynb   # Cleaning, SQL analysis, chart
+├── app.py                                    # Streamlit dashboard
+├── data/
+│   ├── global_superstore.tsv                 # Raw dataset (sample of 1,000 orders)
+│   └── superstore.db                         # Cleaned data loaded into SQLite
+├── images/                                   # Charts and dashboard screenshots
+├── tests/test_data.py                        # Data sanity checks (run in CI)
+├── requirements.txt
+└── .github/workflows/ci.yml
 ```
+
+## Data checks
+
+`tests/test_data.py` verifies that the `orders` table exists and has rows, the columns the notebook and dashboard rely on are present, key columns have no missing values, sales are non-negative, discounts are fractions between 0 and 1, and the dashboard's groupby works on the data. They run on every push and pull request.
 
 ## Contributing
 
-Contributions are welcome. Fork the repository, create a feature branch, and open a pull request describing your changes.
-
-## License
-
-No license specified.
+Create a feature branch, run `python -m pytest tests`, and open a pull request describing your changes.
